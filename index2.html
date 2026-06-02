@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diario de Gratitud ✨</title>
+    
+    <!-- Fuentes Elegantes Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-base: #fdf6f0; 
+            --text-main: #6a4a3a; 
+            --text-muted: #8e7d73;
+            --text-accent: #c3a6d4; 
+            --accent-pink: #ffb7c5; 
+            --accent-purple: #ebdcf5;
+            --card-bg: #ffffff;
+            --card-border: #f7ebe6;
+            --shadow-soft: 0 10px 30px rgba(106, 74, 58, 0.04);
+            --shadow-card: 0 15px 40px rgba(247, 235, 230, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Destellos decorativos de fondo */
+        .glow-sphere-1 {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(255,183,197,0.15) 0%, rgba(255,255,255,0) 70%);
+            top: -100px;
+            left: -150px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .glow-sphere-2 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(195,166,212,0.12) 0%, rgba(255,255,255,0) 70%);
+            bottom: 50px;
+            right: -150px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 1000px;
+            z-index: 1;
+            display: none; /* Se activa tras login */
+        }
+
+        /* PANTALLA DE ACCESO (LOGIN EXCLUSIVO) */
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+            z-index: 2;
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .auth-card {
+            background-color: var(--card-bg);
+            border-radius: 28px;
+            border: 1px solid var(--card-border);
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+        }
+
+        .auth-badge {
+            display: inline-block;
+            background-color: #fff1f3;
+            color: var(--accent-pink);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .auth-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .auth-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--card-border);
+            background-color: #fffbf9;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: var(--text-accent);
+            background-color: #fff;
+            box-shadow: 0 0 12px rgba(195, 166, 212, 0.3);
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, var(--accent-pink) 0%, #ffcbd5 100%);
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 183, 197, 0.4);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255, 183, 197, 0.6);
+        }
+
+        /* BARRA DEL USUARIO */
+        .user-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 12px 24px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--accent-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .btn-logout {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s ease;
+        }
+
+        .btn-logout:hover {
+            color: #e5989b;
+        }
+
+        /* HEADER PRINCIPAL */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .badge-main {
+            background-color: #fff;
+            border: 1px solid var(--accent-pink);
+            color: var(--accent-pink);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .intro-text {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* TARJETA DE LA AFIRMACIÓN */
+        .quote-panel {
+            background-color: var(--card-bg);
+            border-radius: 28px;
+            border: 1px solid var(--card-border);
+            padding: 35px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+
+        .quote-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .quote-phrase {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.4;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .spk {
+            position: absolute;
+            color: var(--text-accent);
+            font-size: 1.3rem;
+            opacity: 0.8;
+        }
+        .spk-tl { top: 30px; left: 45px; }
+        .spk-br { bottom: 30px; right: 45px; }
+
+        /* DOS COLUMNAS */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 850px) {
+            .main-grid {
+                grid-template-columns: 1fr 1.2fr;
+            }
+        }
+
+        .block-card {
+            background-color: var(--card-bg);
+            border-radius: 28px;
+            border: 1px solid var(--card-border);
+            padding: 35px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .block-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-pink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .block-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .block-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 25px;
+        }
+
+        /* TEXTAREA Y FORM */
+        textarea {
+            width: 100%;
+            height: 140px;
+            border: 1px solid var(--card-border);
+            background-color: #fffbf9;
+            border-radius: 18px;
+            padding: 18px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-main);
+            outline: none;
+            resize: none;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        textarea:focus {
+            border-color: var(--text-accent);
+            background-color: #fff;
+            box-shadow: 0 0 12px rgba(195, 166, 212, 0.3);
+        }
+
+        .form-hint {
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .btn-submit {
+            background-color: var(--text-accent);
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(195, 166, 212, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(195, 166, 212, 0.5);
+        }
+
+        .success-banner {
+            font-size: 0.85rem;
+            color: #c98a72;
+            text-align: center;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .success-banner.active {
+            opacity: 1;
+        }
+
+        /* JARDÍN ILUSTRADO */
+        .garden-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .flower-badge {
+            background-color: #fff1f3;
+            color: #e5989b;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #ffe5e9;
+        }
+
+        .garden-box {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(180deg, #fff2f5 0%, #ecdcf5 100%);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(236, 220, 245, 0.4);
+        }
+
+        /* Colinas y Tierra */
+        .hill-back {
+            position: absolute;
+            bottom: 25px;
+            width: 130%;
+            height: 80px;
+            background-color: #dbecd5;
+            border-radius: 50% 50% 0 0;
+            left: -15%;
+        }
+
+        .hill-front {
+            position: absolute;
+            bottom: 20px;
+            width: 120%;
+            height: 70px;
+            background-color: #b9d8b1;
+            border-radius: 50% 50% 0 0;
+            left: -10%;
+        }
+
+        .dirt-floor {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 25px;
+            background-color: #c49a7a;
+        }
+
+        .g-sparkle {
+            position: absolute;
+            color: #fff;
+            font-size: 0.8rem;
+            opacity: 0.8;
+            animation: twinkle 3s infinite alternate;
+        }
+        .gs-1 { top: 30px; left: 40px; }
+        .gs-2 { top: 50px; right: 60px; }
+
+        /* Flores interactivas */
+        .flower-item {
+            position: absolute;
+            bottom: 18px;
+            font-size: 2.3rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: transform 0.2s ease;
+            animation: sproutIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, windSway 4s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        .flower-item:hover {
+            transform: scale(1.3) rotate(8deg);
+        }
+
+        /* HISTORIAL */
+        .history-card {
+            background-color: var(--card-bg);
+            border-radius: 28px;
+            border: 1px solid var(--card-border);
+            padding: 35px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 40px;
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        @media (min-width: 768px) {
+            .history-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        .history-item {
+            border: 1px solid #fcf2ee;
+            background-color: #fffcfb;
+            border-radius: 20px;
+            padding: 22px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            box-shadow: 0 4px 12px rgba(247, 235, 230, 0.15);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .history-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .item-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .item-text-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .item-date {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent-pink);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .item-msg {
+            font-size: 0.95rem;
+            line-height: 1.45;
+            font-style: italic;
+        }
+
+        /* MODAL PERSONALIZADO COZY */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(106, 74, 58, 0.4);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 5000;
+        }
+
+        .modal-box {
+            background-color: #fff;
+            border-radius: 28px;
+            border: 1px solid var(--card-border);
+            padding: 40px;
+            max-width: 440px;
+            width: calc(100% - 40px);
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .modal-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn-modal-close {
+            background-color: var(--text-accent);
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(195, 166, 212, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        /* ALERTA DE TOASTS */
+        .toast-box {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 350px;
+            width: calc(100% - 60px);
+        }
+
+        .toast-item {
+            background-color: #fff;
+            border-left: 5px solid var(--text-accent);
+            padding: 16px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(106, 74, 58, 0.1);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast-item.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-error {
+            border-left-color: var(--accent-pink);
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: auto;
+            padding-top: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        /* ANIMACIONES */
+        @keyframes sproutIn {
+            0% { transform: scale(0) translateY(15px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        @keyframes windSway {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3deg); }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.9; }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-sphere-1"></div>
+    <div class="glow-sphere-2"></div>
+
+    <!-- Contenedor de Toasts -->
+    <div class="toast-box" id="toast-root"></div>
+
+    <!-- Modal Cozy -->
+    <div class="modal-overlay" id="modal-root">
+        <div class="modal-box">
+            <span class="modal-emoji" id="m-emoji">🌻</span>
+            <h3 class="modal-title" id="m-title">Título</h3>
+            <p class="modal-desc" id="m-desc">Contenido</p>
+            <button class="btn-modal-close" onclick="closeModal()">Cerrar con Amor</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA DE ACCESO (EXCLUSIVA) -->
+    <div class="auth-container" id="auth-panel">
+        <div class="auth-card">
+            <div class="auth-badge">Club de Gratitud de Ámbar</div>
+            <h2 class="auth-title">Mi Diario Secreto</h2>
+            <p class="auth-subtitle">Acceso exclusivo con invitación. Por favor, introduce tus credenciales asignadas para cuidar de tu jardín.</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="usr-email">Correo Electrónico</label>
+                    <input type="email" id="usr-email" class="input-field" placeholder="ejemplo@correo.com" required autocomplete="email">
+                </div>
+                <div class="input-group">
+                    <label for="usr-password">Contraseña</label>
+                    <input type="password" id="usr-password" class="input-field" placeholder="Tu contraseña secreta" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-action">
+                    <i class="fa-solid fa-feather-pointed"></i> Entrar al Club
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CONTENIDO DE LA APP -->
+    <div class="wrapper" id="app-panel">
+        
+        <!-- Barra superior del usuario -->
+        <nav class="user-nav">
+            <div class="user-profile">
+                <div class="avatar" id="nav-initial">U</div>
+                <span id="nav-user-email">cargando@diario.com</span>
+            </div>
+            <button class="btn-logout" id="btn-logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar Sesión
+            </button>
+        </nav>
+
+        <!-- Encabezado de la página -->
+        <header>
+            <div class="badge-main">Un Rincón para Agradecer</div>
+            <h1>Diario de Gratitud</h1>
+            <p class="intro-text">Un pequeño ritual diario para sembrar pensamientos bonitos y ver cómo tu mundo interior florece poco a poco.</p>
+        </header>
+
+        <!-- Panel de Afirmación -->
+        <section class="quote-panel">
+            <div class="spk spk-tl">✨</div>
+            <div class="quote-lbl">Tu afirmación de hoy</div>
+            <div class="quote-phrase" id="quote-text">"Tu corazón está aprendiendo a reconocer toda la belleza que ya existe."</div>
+            <div class="spk spk-br">✨</div>
+        </section>
+
+        <!-- Bloque de Formulario e Interactive Garden -->
+        <div class="main-grid">
+            
+            <!-- Entrada de Ritual -->
+            <section class="block-card">
+                <div>
+                    <div class="block-lbl">
+                        <i class="fa-regular fa-heart"></i> Ritual Diario
+                    </div>
+                    <h2 class="block-title">¿Qué hizo bonito tu día?</h2>
+                    <p class="block-desc">Escribe una pequeña alegría, un gesto tierno o algo que hoy hizo sonreír a tu corazón.</p>
+                </div>
+
+                <form id="gratitude-form">
+                    <label class="form-hint" for="gratitude-text">Hoy agradezco por...</label>
+                    <textarea id="gratitude-text" placeholder="Escribe aquí tu pensamiento positivo..." required></textarea>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Sembrar Gratitud
+                    </button>
+                    <div class="success-banner" id="success-banner">Tu gratitud acaba de florecer en el jardín ✨</div>
+                </form>
+            </section>
+
+            <!-- El Jardín Interior -->
+            <section class="block-card">
+                <div>
+                    <div class="garden-top-row">
+                        <div>
+                            <div class="block-lbl">
+                                <i class="fa-solid fa-seedling"></i> Pequeños Milagros
+                            </div>
+                            <h2 class="block-title">Tu jardín interior</h2>
+                        </div>
+                        <div class="flower-badge" id="flower-counter">0 flores</div>
+                    </div>
+                    <p class="block-desc">Cada gratitud se transforma en una flor, una chispa o una pequeña señal de magia.</p>
+                </div>
+
+                <div class="garden-box" id="garden-floor-box">
+                    <div class="g-sparkle gs-1">✨</div>
+                    <div class="g-sparkle gs-2">✨</div>
+                    <div class="hill-back"></div>
+                    <div class="hill-front"></div>
+                    <div class="dirt-floor"></div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Archivo del Alma (Historial) -->
+        <section class="history-card">
+            <div class="block-lbl">
+                <i class="fa-regular fa-star"></i> Archivo del Alma
+            </div>
+            <h2 class="block-title">Recuerdos sembrados</h2>
+            <p class="block-desc" style="margin-bottom:0;">Vuelve a tus palabras bonitas cuando necesites recordar cuánta luz ya existe en tu camino.</p>
+
+            <div class="history-grid" id="history-grid">
+                <!-- Tarjetas del historial inyectadas -->
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        hecho con ternura, pausa y un poquito de magia cotidiana
+    </footer>
+
+    <script>
+        // --- CUENTAS EXCLUSIVAS DE TUS AMIGOS ---
+        // ¡Aquí puedes añadir, cambiar o quitar todos los usuarios que quieras fácilmente!
+        const MIS_AMIGOS = {
+            "ambar@diario.com": "ambar123",
+            "carla@diario.com": "carla123",
+            "sofia@diario.com": "sofia123",
+            "valeria@diario.com": "valeria123",
+            "mama@diario.com": "mama123"
+        };
+
+        // Afirmaciones hermosas que rotan por día
+        const affirmations = [
+            "Tu corazón está aprendiendo a reconocer toda la belleza que ya existe.",
+            "Estás floreciendo a tu propio ritmo, y eso es infinitamente hermoso.",
+            "Cada pequeño paso que das con amor propio construye tu mejor versión.",
+            "Hoy eres libre de abrazar tu luz, tus pausas y tus propios milagros.",
+            "El universo conspira a tu favor en cada pequeña alegría cotidiana.",
+            "Tu presencia es un regalo suave y valioso para el mundo que te rodea.",
+            "Confía en el proceso silencioso de tu propio florecer."
+        ];
+
+        const plantEmojis = ['🌻', '🌷', '🌸', '🌹', '🌼', '🌺'];
+
+        // ELEMENTOS DEL DOM
+        const authPanel = document.getElementById('auth-panel');
+        const appPanel = document.getElementById('app-panel');
+        const loginForm = document.getElementById('login-form');
+        const usrEmail = document.getElementById('usr-email');
+        const usrPassword = document.getElementById('usr-password');
+
+        const navInitial = document.getElementById('nav-initial');
+        const navUserEmail = document.getElementById('nav-user-email');
+        const btnLogout = document.getElementById('btn-logout');
+        
+        const quoteText = document.getElementById('quote-text');
+        const form = document.getElementById('gratitude-form');
+        const gratitudeText = document.getElementById('gratitude-text');
+        const successBanner = document.getElementById('success-banner');
+        const flowerCounter = document.getElementById('flower-counter');
+        const gardenFloorBox = document.getElementById('garden-floor-box');
+        const historyGrid = document.getElementById('history-grid');
+
+        let currentUserId = null;
+        let entriesList = [];
+
+        // NOTIFICACIONES ELEGANTES (Sustituto de alert)
+        function notify(message, isError = false) {
+            const container = document.getElementById('toast-root');
+            const toast = document.createElement('div');
+            toast.className = `toast-item ${isError ? 'toast-error' : ''}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-wand-magic-sparkles'}"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 50);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // MODAL DETALLE
+        window.openModal = function(title, text, emoji) {
+            document.getElementById('m-emoji').textContent = emoji;
+            document.getElementById('m-title').textContent = title;
+            document.getElementById('m-desc').textContent = `"${text}"`;
+            document.getElementById('modal-root').style.display = 'flex';
+        }
+
+        window.closeModal = function() {
+            document.getElementById('modal-root').style.display = 'none';
+        }
+
+        // CONTROL DE ACCESO LOCAL
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = usrEmail.value.trim().toLowerCase();
+            const password = usrPassword.value;
+
+            // Comprobar si el usuario existe en nuestra lista
+            if (MIS_AMIGOS[email] && MIS_AMIGOS[email] === password) {
+                currentUserId = email;
+                sessionStorage.setItem('current_user_diary', email);
+                enterApplication(email);
+                notify("¡Qué felicidad tenerte en el club! 🌸");
+            } else {
+                notify("Correo o contraseña incorrectos. Pídele acceso a Ámbar. ✨", true);
+            }
+        });
+
+        // SALIR DE LA SESIÓN
+        btnLogout.addEventListener('click', () => {
+            sessionStorage.removeItem('current_user_diary');
+            currentUserId = null;
+            authPanel.style.display = 'flex';
+            appPanel.style.display = 'none';
+            clearBoard();
+            loginForm.reset();
+        });
+
+        // ENTRAR AL DIARIO
+        function enterApplication(email) {
+            authPanel.style.display = 'none';
+            appPanel.style.display = 'block';
+            navUserEmail.textContent = email;
+            navInitial.textContent = email.charAt(0).toUpperCase();
+            
+            // Cargar frase motivacional del día
+            const daySeed = new Date().getDate() + new Date().getMonth();
+            quoteText.textContent = `"${affirmations[daySeed % affirmations.length]}"`;
+
+            // Cargar las flores del diario de ESTE usuario en específico
+            const storageKey = 'diary_entries_' + email;
+            entriesList = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+            // Si es la primera vez que entra, le regalamos una flor de bienvenida
+            if (entriesList.length === 0) {
+                const welcomeEntry = {
+                    text: "Por dar el primer paso para cultivar un jardín en mi corazón hoy",
+                    dateStr: "1 de Junio de 2026",
+                    emoji: "🌻",
+                    leftPos: 50,
+                    createdAt: Date.now()
+                };
+                entriesList.push(welcomeEntry);
+                localStorage.setItem(storageKey, JSON.stringify(entriesList));
+            }
+
+            renderGratitudeData();
+        }
+
+        // RENDERIZAR JARDÍN E HISTORIAL
+        function renderGratitudeData() {
+            clearBoard();
+
+            // Ordenamos para ver el último agradecimiento primero
+            const sorted = [...entriesList].sort((a, b) => b.createdAt - a.createdAt);
+
+            sorted.forEach(entry => {
+                // Dibujar flor en el jardín
+                const flower = document.createElement('div');
+                flower.className = 'flower-item';
+                flower.style.left = `${entry.leftPos}%`;
+                flower.textContent = entry.emoji;
+                flower.title = `"${entry.text}" (${entry.dateStr})`;
+                flower.addEventListener('click', () => {
+                    openModal(entry.dateStr, entry.text, entry.emoji);
+                });
+                gardenFloorBox.appendChild(flower);
+
+                // Agregar tarjeta al Archivo del Alma
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                item.innerHTML = `
+                    <div class="item-icon">${entry.emoji}</div>
+                    <div class="item-text-box">
+                        <div class="item-date">${entry.dateStr}</div>
+                        <div class="item-msg">"${entry.text}"</div>
+                    </div>
+                `;
+                item.addEventListener('click', () => {
+                    openModal(entry.dateStr, entry.text, entry.emoji);
+                });
+                historyGrid.appendChild(item);
+            });
+
+            flowerCounter.textContent = sorted.length === 1 ? '1 flor' : `${sorted.length} flores`;
+        }
+
+        function clearBoard() {
+            const plants = gardenFloorBox.querySelectorAll('.flower-item');
+            plants.forEach(p => p.remove());
+            historyGrid.innerHTML = '';
+            flowerCounter.textContent = '0 flores';
+        }
+
+        // REGISTRAR NUEVA GRATITUD
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = gratitudeText.value.trim();
+            if (!text) return;
+
+            // Validar si ya sembró hoy
+            const todayStr = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+            const alreadyPlanted = entriesList.some(entry => entry.dateStr?.toLowerCase() === todayStr.toLowerCase());
+
+            if (alreadyPlanted) {
+                openModal("¡Semilla ya sembrada! 🌸", "¡Qué felicidad! Tu flor de gratitud de hoy ya brotó en el jardín. Riega tu mente y regresa mañana para plantar otra más.", "🌸");
+                form.reset();
+                return;
+            }
+
+            const newEntry = {
+                text: text,
+                dateStr: todayStr,
+                emoji: plantEmojis[Math.floor(Math.random() * plantEmojis.length)],
+                leftPos: Math.floor(Math.random() * 80) + 10,
+                createdAt: Date.now()
+            };
+
+            entriesList.push(newEntry);
+            
+            // Guardar con la llave única de este usuario
+            const storageKey = 'diary_entries_' + currentUserId;
+            localStorage.setItem(storageKey, JSON.stringify(entriesList));
+
+            renderGratitudeData();
+            notify("¡Tu gratitud ha florecido en el jardín! ✨");
+
+            successBanner.classList.add('active');
+            setTimeout(() => successBanner.classList.remove('active'), 4000);
+            form.reset();
+        });
+
+        // REVISAR SI YA HABÍA INICIADO SESIÓN ANTES EN ESTA PESTAÑA
+        window.onload = function() {
+            const savedUser = sessionStorage.getItem('current_user_diary');
+            if (savedUser && MIS_AMIGOS[savedUser]) {
+                currentUserId = savedUser;
+                enterApplication(savedUser);
+            }
+        };
+    </script>
+</body>
+</html>
